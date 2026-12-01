@@ -1,4 +1,5 @@
 # 🎨 Aquarela Papelaria
+### *Transformando ideias em impressões, um clique por vez.*
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
@@ -10,60 +11,68 @@
 ---
 
 ## 📖 Visão Geral
-A **Aquarela** ajuda as pessoas a transformarem ideias ou conceitos em produtos físicos impressos (canecas, botons, apostilas), eliminando a necessidade de deslocamento presencial para cada etapa do pedido.
+A **Aquarela** é uma solução mobile desenvolvida para facilitar o fluxo de pedidos em papelarias e gráficas rápidas. O objetivo é permitir que o registro de produtos personalizados (canecas, botons, apostilas) seja feito de forma ágil, com acompanhamento de status em tempo real.
 
-> **Pitch:** Facilidade e controle na palma da mão para quem busca personalização e agilidade gráfica.
+> **"Facilidade e controle na palma da mão para quem busca personalização e agilidade gráfica."**
 
 ---
 
 ## 📂 Estrutura do Projeto
 
 ```text
-├── app/                  # Projeto Android (Raiz)
-│   ├── app/              # Módulo Principal do Aplicativo
-│   │   └── src/          # Código-fonte (Kotlin/Java) e Recursos
-│   ├── build.gradle.kts  # Configurações de build do projeto
-│   └── settings.gradle.kts
-├── docs/                 # Documentação e especificações
-│   └── telas/            # Capturas de tela da interface
-└── README.md             # Documentação principal (este arquivo)
+├── app/app/src/main/java/br/edu/ifpe/aquarelapapelaria/
+│   ├── data/local/      # Configuração Room (Database & DAOs)
+│   ├── model/           # Entidades de Dados (Pedido, Cliente)
+│   ├── viewmodel/       # Lógica de Interface (MVVM)
+│   └── ui/              # Componentes Jetpack Compose & Navegação
+├── docs/                # Documentação Técnica e Relatórios
+│   └── telas/           # Capturas de tela da Interface
+└── README.md            # Guia do Projeto
 ```
 
 ---
 
-## 🔍 O Problema e a Solução
+## 🖼️ Galeria de Interface
 
-**O Problema:** Atualmente, quem deseja um produto personalizado precisa ir até a loja física para explicar o pedido e não possui um canal simples para acompanhar o status da produção ou seu histórico.
+Explore o design intuitivo planejado para a aplicação:
 
-**A Solução:** Um aplicativo centralizado onde o usuário registra o pedido de casa, escolhe o produto e acompanha se ele está "Em aberto", "Pronto" ou "Entregue".
-
----
-
-## 🖼️ Protótipo e Interface
-
-| Pedidos | Novo Pedido | Estoque | Novo Material |
+| 📋 Lista de Pedidos | ➕ Novo Pedido | 📦 Estoque | 🛠️ Materiais |
 | :---: | :---: | :---: | :---: |
-| ![Tela de pedidos](docs/telas/01-pedidos.png) | ![Tela de novo pedido](docs/telas/02-novo-pedido.png) | ![Tela de estoque](docs/telas/03-estoque.png) | ![Tela de novo material](docs/telas/04-novo-material.png) |
+| <img src="docs/telas/01-pedidos.png" width="200" /> | <img src="docs/telas/02-novo-pedido.png" width="200" /> | <img src="docs/telas/03-estoque.png" width="200" /> | <img src="docs/telas/04-novo-material.png" width="200" /> |
 
-🔗 **[Visualizar Protótipo Interativo no Figma](https://www.figma.com/design/aGKY9fQi4fqQMsaLlFerOS/Aquarela?node-id=0-1&t=5QbIWXBvJo3ShDJx-1)**
+🔗 **[Acessar Protótipo Interativo no Figma](https://www.figma.com/design/aGKY9fQi4fqQMsaLlFerOS/Aquarela?node-id=0-1&t=5QbIWXBvJo3ShDJx-1)**
 
 ---
 
 ## 🚀 Funcionalidades (MVP)
 
-- [x] **F1 [Essencial]** - Cadastrar/listar produtos (caneca, botom, impressão)
-- [x] **F2 [Essencial]** - Criar pedido vinculado a um cliente e um produto
-- [x] **F3 [Essencial]** - Listar pedidos com status (Em aberto / Pronto / Entregue)
-- [ ] **F4 [Desejável]** - Buscar/filtrar pedidos por cliente ou status
+- [x] 📦 **F1 [Essencial]** - Cadastrar/listar produtos e clientes.
+- [x] 📝 **F2 [Essencial]** - Criar pedido vinculado a cliente e produto.
+- [x] 💾 **F3 [Essencial]** - Persistência local de dados com **Room**.
+- [x] 📋 **F4 [Essencial]** - Acompanhamento de status (Aberto / Pronto / Entregue).
+- [ ] 🔍 **F5 [Desejável]** - Sistema de busca e filtros avançados.
 
 ---
 
 ## 🛠️ Stack Técnico
 
-*   **UI:** Jetpack Compose + Material 3
-*   **Dados:** [Room Database](https://developer.android.com/training/data-storage/room) + SQLite
-*   **Assincronismo:** Kotlin Coroutines + Flow
-*   **Navegação:** Navigation Compose
+*   **Arquitetura:** MVVM (Model-View-ViewModel).
+*   **UI:** Jetpack Compose + Material Design 3.
+*   **Banco de Dados:** [Room Database](https://developer.android.com/training/data-storage/room) (SQLite).
+*   **Assincronismo:** Kotlin Coroutines & Flow (Reatividade).
+*   **Navegação:** Navigation Compose.
+
+---
+
+## ⚙️ Como Executar o Projeto
+
+1.  Clone o repositório:
+    ```bash
+    git clone https://github.com/Edu1910sccp/Aquarela-Papelaria-.git
+    ```
+2.  Abra o projeto no **Android Studio Ladybug** (ou superior).
+3.  Aguarde a sincronização do Gradle.
+4.  Execute no emulador ou dispositivo físico (Mínimo: Android 8.0 - API 26).
 
 ---
 
@@ -71,49 +80,28 @@ A **Aquarela** ajuda as pessoas a transformarem ideias ou conceitos em produtos 
 
 | Integrante | Papel Principal |
 | :--- | :--- |
-| **David** | Dev / Telas e UI |
-| **Eduardo** | Dev / Camada de Dados (Room) |
-| **Iraquitan** | Design e Identidade Visual |
-| **Arthur** | Documentação, Build e Entrega |
+| **David** | 👨‍💻 Dev UI / UX |
+| **Eduardo** | 💾 Dev Dados (Room) |
+| **Iraquitan** | 🎨 Designer Visual |
+| **Arthur** | 🏗️ Release & Docs |
 
 ---
 
-## 🤖 Acordo de Trabalho com IA
+## 📅 Milestones
 
-1.  **Revisão Obrigatória:** Ninguém aceita mudanças do Agent Mode sem ler a mudança inteira.
-2.  **Documentação:** Quem aceitou o código escreve o comentário de fronteira do arquivo.
-3.  **Sincronização:** Antes de cada marco, o grupo revisa junto o que foi feito.
-4.  **Segurança:** Nenhuma chave de API ou senha vai para o prompt.
-
----
-
-## 📅 Cronograma de Marcos (Milestones)
-
-| Marco | Descrição | Prazo | Status |
-| :---: | :--- | :---: | :---: |
-| M1 | Canvas + Repositório | 16/09 | ✅ |
-| M2 | PRD + Protótipo | 30/09 | ✅ |
-| M3 | Funcionalidade Base (Lista + Ação) | 21/10 | ⏳ |
-| M4 | Persistência Room Completa | 11/11 | 📅 |
-| M5 | Identidade Visual + APK Release | 25/11 | 📅 |
-| M6 | Entrega Final e Materiais de Loja | 02/12 | 📅 |
-
----
-
-## ✅ Definição de Pronto (DoD)
-
-- [ ] Estabilidade: 5 min de uso sem crashes.
-- [ ] Dados Reais: Sem textos "mockados" na interface final.
-- [ ] UX: Mensagens de erro claras para o usuário.
-- [ ] Branding: Ícone e cores próprias configuradas.
-- [ ] Documentação: `AGENTS.md` e `USO_DE_IA.md` preenchidos.
+- [x] **Marco 1:** Definição e Repositório ✅
+- [x] **Marco 2:** Prototipagem Figma ✅
+- [x] **Marco 3:** Lógica Base (ViewModel + Listas) ✅
+- [x] **Marco 4:** Persistência Local (Room) ✅
+- [x] **Marco 5:** Identidade Visual e Polimento ✅
+- [ ] **Marco 6:** Entrega Final (Dezembro/2024) 📅
 
 ---
 
 ## 📋 Informações Acadêmicas
 *   **Integrantes:** Eduardo, Arthur, Iraquitan e David
-*   **Turma:** 3º ano A - Ensino Médio
+*   **Turma:** 3º ano A - Ensino Médio Técnico (IFPE)
 *   **Repositório Oficial:** [GitHub - Aquarela Papelaria](https://github.com/Edu1910sccp/Aquarela-Papelaria-)
 
 ---
-<p align="center"><i>Projeto desenvolvido para a disciplina de Desenvolvimento Móvel.</i></p>
+<p align="center"><i>Projeto acadêmico desenvolvido para a Aquarela Papelaria.</i></p>
