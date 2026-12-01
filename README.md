@@ -16,23 +16,30 @@ A **Aquarela** ajuda as pessoas a transformarem ideias ou conceitos em produtos 
 
 ---
 
+## 📂 Estrutura do Projeto
+
+```text
+├── app/                  # Projeto Android (Raiz)
+│   ├── app/              # Módulo Principal do Aplicativo
+│   │   └── src/          # Código-fonte (Kotlin/Java) e Recursos
+│   ├── build.gradle.kts  # Configurações de build do projeto
+│   └── settings.gradle.kts
+├── docs/                 # Documentação e especificações
+│   └── telas/            # Capturas de tela da interface
+└── README.md             # Documentação principal (este arquivo)
+```
+
+---
+
 ## 🔍 O Problema e a Solução
 
 **O Problema:** Atualmente, quem deseja um produto personalizado precisa ir até a loja física para explicar o pedido e não possui um canal simples para acompanhar o status da produção ou seu histórico.
 
 **A Solução:** Um aplicativo centralizado onde o usuário registra o pedido de casa, escolhe o produto e acompanha se ele está "Em aberto", "Pronto" ou "Entregue".
 
-**Público-Alvo:** 
-*   🎓 **Estudantes:** Impressão de trabalhos e materiais escolares.
-*   ☕ **Presentes:** Pessoas em busca de produtos personalizados (canecas, botons).
-*   💼 **Profissionais:** Impressão de planilhas e documentos.
-*   **Persona de Teste:** Claudio Lucas de Farias (Dono da loja).
-
 ---
 
 ## 🖼️ Protótipo e Interface
-
-O design foi focado na clareza e facilidade de uso para quem está na correria do dia a dia.
 
 | Pedidos | Novo Pedido | Estoque | Novo Material |
 | :---: | :---: | :---: | :---: |
@@ -49,16 +56,12 @@ O design foi focado na clareza e facilidade de uso para quem está na correria d
 - [x] **F3 [Essencial]** - Listar pedidos com status (Em aberto / Pronto / Entregue)
 - [ ] **F4 [Desejável]** - Buscar/filtrar pedidos por cliente ou status
 
-**Fora do Escopo:** Pagamentos in-app, Notificações Push, Chat, Sincronização em Nuvem.
-
 ---
 
 ## 🛠️ Stack Técnico
 
-O app utiliza a **Opção A (Room)**, salvando todos os dados localmente no dispositivo.
-
 *   **UI:** Jetpack Compose + Material 3
-*   **Dados:** [Room Database](https://developer.android.com/training/data-storage/room) + KSP
+*   **Dados:** [Room Database](https://developer.android.com/training/data-storage/room) + SQLite
 *   **Assincronismo:** Kotlin Coroutines + Flow
 *   **Navegação:** Navigation Compose
 
@@ -72,9 +75,6 @@ O app utiliza a **Opção A (Room)**, salvando todos os dados localmente no disp
 | **Eduardo** | Dev / Camada de Dados (Room) |
 | **Iraquitan** | Design e Identidade Visual |
 | **Arthur** | Documentação, Build e Entrega |
-
-> **Risco Identificado:** Acesso limitado a computadores em casa. 
-> **Plano B:** Uso planejado dos laboratórios da instituição.
 
 ---
 
@@ -104,7 +104,7 @@ O app utiliza a **Opção A (Room)**, salvando todos os dados localmente no disp
 
 - [ ] Estabilidade: 5 min de uso sem crashes.
 - [ ] Dados Reais: Sem textos "mockados" na interface final.
-- [ ] UX: Mensagens de erro claras para o usuário (o app não quebra).
+- [ ] UX: Mensagens de erro claras para o usuário.
 - [ ] Branding: Ícone e cores próprias configuradas.
 - [ ] Documentação: `AGENTS.md` e `USO_DE_IA.md` preenchidos.
 
@@ -113,8 +113,7 @@ O app utiliza a **Opção A (Room)**, salvando todos os dados localmente no disp
 ## 📋 Informações Acadêmicas
 *   **Integrantes:** Eduardo, Arthur, Iraquitan e David
 *   **Turma:** 3º ano A - Ensino Médio
-*   **Entrega Final:** 10/12/2026
-*   **Repositório:** [GitHub - Projeto Aquarela](https://github.com/Edu1910sccp/Projeto-H-lio-)
+*   **Repositório Oficial:** [GitHub - Aquarela Papelaria](https://github.com/Edu1910sccp/Aquarela-Papelaria-)
 
 ---
 <p align="center"><i>Projeto desenvolvido para a disciplina de Desenvolvimento Móvel.</i></p>
