@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.ifpe.aquarelapapelaria.R
 import br.edu.ifpe.aquarelapapelaria.viewmodel.ClientesViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClientesScreen(
     viewModel: ClientesViewModel = viewModel()
@@ -24,7 +25,11 @@ fun ClientesScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.clientes_titulo)) }
+                title = { Text(stringResource(R.string.clientes_titulo)) },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary
+                )
             )
         }
     ) { padding ->
@@ -32,34 +37,22 @@ fun ClientesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(16.dp)
         ) {
             when (val atual = estado) {
                 ClienteUiState.Carregando -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        CircularProgressIndicator()
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(stringResource(R.string.clientes_carregando))
-                    }
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                 }
 
                 ClienteUiState.Vazio -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(stringResource(R.string.clientes_vazio))
-                    }
+                    Text(
+                        stringResource(R.string.clientes_vazio),
+                        modifier = Modifier.align(Alignment.Center)
+                    )
                 }
 
                 is ClienteUiState.Erro -> {
                     Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier.align(Alignment.Center),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(stringResource(atual.mensagemRes))
@@ -71,22 +64,31 @@ fun ClientesScreen(
 
                 is ClienteUiState.Sucesso -> {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxSize()
                     ) {
                         items(atual.clientes) { cliente ->
                             Card(
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                             ) {
                                 Column(modifier = Modifier.padding(16.dp)) {
                                     Text(
-                                        text = stringResource(R.string.clientes_nome, cliente.nome),
-                                        style = MaterialTheme.typography.titleMedium
+                                        text = cliente.nome,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                     if (cliente.telefone.isNotBlank()) {
                                         Text(
                                             text = stringResource(R.string.clientes_telefone, cliente.telefone),
                                             style = MaterialTheme.typography.bodyMedium
+                                        )
+                                    }
+                                    if (!cliente.email.isNullOrBlank()) {
+                                        Text(
+                                            text = cliente.email,
+                                            style = MaterialTheme.typography.bodySmall
                                         )
                                     }
                                 }
