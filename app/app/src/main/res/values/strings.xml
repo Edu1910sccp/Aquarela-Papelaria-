@@ -75,6 +75,8 @@
     <string name="produtos_obs">Observações</string>
     <string name="produtos_sucesso">Produto adicionado!</string>
     <string name="produtos_falha">Erro ao adicionar produto.</string>
+    <string name="produtos_campos_obrigatorios">Preencha todos os campos obrigatórios (nome, marca e quantidade).</string>
+    <string name="produtos_campo_vazio">Campo obrigatório</string>
     <string name="produtos_marca_label">Marca: %1$s</string>
     <string name="produtos_quantidade_label">Qtd: %1$d</string>
 

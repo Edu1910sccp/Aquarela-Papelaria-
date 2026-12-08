@@ -101,6 +101,7 @@ fun ProdutosScreen(
                 onConfirm = { nome, marca, qtd, obs ->
                     viewModel.cadastrar(nome, marca, qtd, obs)
                 },
+                onLimparMensagem = { viewModel.limparMensagem() },
                 mensagem = viewModel.mensagem
             )
         }
@@ -144,12 +145,21 @@ fun ProdutoCard(produto: br.edu.ifpe.aquarelapapelaria.model.Produto) {
 fun CadastroProdutoDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, String, String, String) -> Unit,
+    onLimparMensagem: () -> Unit = {},
     mensagem: String
 ) {
     var nome by rememberSaveable { mutableStateOf("") }
     var marca by rememberSaveable { mutableStateOf("") }
     var quantidade by rememberSaveable { mutableStateOf("") }
     var obs by rememberSaveable { mutableStateOf("") }
+    var tentouSalvar by rememberSaveable { mutableStateOf(false) }
+
+    val nomeInvalido = tentouSalvar && nome.isBlank()
+    val marcaInvalida = tentouSalvar && marca.isBlank()
+    val quantidadeInvalida = tentouSalvar && (quantidade.toIntOrNull() ?: 0) <= 0
+    val temErro = nomeInvalido || marcaInvalida || quantidadeInvalida ||
+            mensagem.contains("Erro", ignoreCase = true) ||
+            mensagem.contains("Preencha", ignoreCase = true)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -158,20 +168,50 @@ fun CadastroProdutoDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = nome,
-                    onValueChange = { nome = it },
+                    onValueChange = {
+                        nome = it
+                        if (mensagem.isNotBlank()) onLimparMensagem()
+                    },
                     label = { Text(stringResource(R.string.produtos_nome)) },
+                    isError = nomeInvalido,
+                    supportingText = {
+                        if (nomeInvalido) {
+                            Text(stringResource(R.string.produtos_campo_vazio))
+                        }
+                    },
+                    singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = marca,
-                    onValueChange = { marca = it },
+                    onValueChange = {
+                        marca = it
+                        if (mensagem.isNotBlank()) onLimparMensagem()
+                    },
                     label = { Text(stringResource(R.string.produtos_marca)) },
+                    isError = marcaInvalida,
+                    supportingText = {
+                        if (marcaInvalida) {
+                            Text(stringResource(R.string.produtos_campo_vazio))
+                        }
+                    },
+                    singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = quantidade,
-                    onValueChange = { quantidade = it },
+                    onValueChange = {
+                        quantidade = it
+                        if (mensagem.isNotBlank()) onLimparMensagem()
+                    },
                     label = { Text(stringResource(R.string.produtos_quantidade)) },
+                    isError = quantidadeInvalida,
+                    supportingText = {
+                        if (quantidadeInvalida) {
+                            Text(stringResource(R.string.produtos_campo_vazio))
+                        }
+                    },
+                    singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -185,7 +225,7 @@ fun CadastroProdutoDialog(
                 if (mensagem.isNotBlank()) {
                     Text(
                         text = mensagem,
-                        color = if (mensagem.contains("Erro") || mensagem.contains("Preencha"))
+                        color = if (temErro)
                             MaterialTheme.colorScheme.error
                         else
                             MaterialTheme.colorScheme.primary,
@@ -195,7 +235,10 @@ fun CadastroProdutoDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onConfirm(nome, marca, quantidade, obs) }) {
+            Button(onClick = {
+                tentouSalvar = true
+                onConfirm(nome, marca, quantidade, obs)
+            }) {
                 Text(stringResource(android.R.string.ok))
             }
         },

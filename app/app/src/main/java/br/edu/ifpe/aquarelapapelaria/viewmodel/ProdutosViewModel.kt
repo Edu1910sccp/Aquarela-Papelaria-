@@ -60,7 +60,7 @@ class ProdutosViewModel(application: Application) : AndroidViewModel(application
         val qtd = quantidadeStr.toIntOrNull() ?: 0
 
         if (nome.isBlank() || marca.isBlank() || qtd <= 0) {
-            mensagem = getApplication<Application>().getString(R.string.campos_invalidos)
+            mensagem = getApplication<Application>().getString(R.string.produtos.campos_obrigatorios:
             return
         }
 
