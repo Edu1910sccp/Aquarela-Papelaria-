@@ -1,7 +1,13 @@
+
 package br.edu.ifpe.aquarelapapelaria.ui.theme
 
-// Fronteira: tipografia do app (por enquanto, a padrão do Material 3).
-
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import br.edu.ifpe.aquarelapapelaria.R
+
+val Morgen = FontFamily(
+    Font(R.font.morgen)
+)
 
 val Typography = Typography()

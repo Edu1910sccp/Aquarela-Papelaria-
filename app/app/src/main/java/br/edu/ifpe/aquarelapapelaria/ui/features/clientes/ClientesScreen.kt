@@ -1,5 +1,7 @@
 package br.edu.ifpe.aquarelapapelaria.ui.features.clientes
 
+import androidx.compose.ui.unit.sp
+import br.edu.ifpe.aquarelapapelaria.ui.theme.Morgen
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -25,7 +27,13 @@ fun ClientesScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.clientes_titulo)) },
+                title = {
+                    Text(
+                        text = stringResource(R.string.clientes_titulo),
+                        fontFamily = Morgen,
+                        fontSize = 45.sp
+                    )
+                },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary

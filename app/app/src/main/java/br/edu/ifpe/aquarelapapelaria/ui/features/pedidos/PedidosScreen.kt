@@ -1,6 +1,8 @@
 
 package br.edu.ifpe.aquarelapapelaria.ui.features.pedidos
 
+import androidx.compose.ui.unit.sp
+import br.edu.ifpe.aquarelapapelaria.ui.theme.Morgen
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
@@ -42,7 +44,13 @@ fun PedidosScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.pedidos_lista_titulo)) },
+                title = {
+                    Text(
+                        text = stringResource(R.string.pedidos_lista_titulo),
+                        fontFamily = Morgen,
+                        fontSize = 45.sp
+                    )
+                },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary

@@ -1,6 +1,8 @@
 
 package br.edu.ifpe.aquarelapapelaria.ui.features.produtos
 
+import androidx.compose.ui.unit.sp
+import br.edu.ifpe.aquarelapapelaria.ui.theme.Morgen
 import br.edu.ifpe.aquarelapapelaria.model.StatusPedido
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,7 +51,11 @@ fun ProdutosScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(stringResource(R.string.produtos_titulo))
+                    Text(
+                        text = stringResource(R.string.produtos_titulo),
+                        fontFamily = Morgen,
+                        fontSize = 45.sp
+                    )
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
