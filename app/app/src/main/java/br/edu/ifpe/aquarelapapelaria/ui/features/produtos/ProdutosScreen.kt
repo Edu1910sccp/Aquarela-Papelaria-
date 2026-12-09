@@ -1,6 +1,7 @@
 
 package br.edu.ifpe.aquarelapapelaria.ui.features.produtos
 
+import br.edu.ifpe.aquarelapapelaria.model.StatusPedido
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items

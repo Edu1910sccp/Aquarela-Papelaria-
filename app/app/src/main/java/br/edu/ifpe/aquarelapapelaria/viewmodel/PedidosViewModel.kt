@@ -1,5 +1,6 @@
 package br.edu.ifpe.aquarelapapelaria.viewmodel
 
+import br.edu.ifpe.aquarelapapelaria.model.StatusPedido
 import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -99,7 +100,32 @@ class PedidosViewModel(application: Application) : AndroidViewModel(application)
             }
         }
     }
+    fun concluir(pedido: Pedido) {
+        viewModelScope.launch {
+            try {
+                pedidoRepository.atualizarStatus(
+                    pedido.id,
+                    StatusPedido.ENTREGUE_PAGO
+                )
 
+                mensagem = "Pedido concluído com sucesso!"
+            } catch (e: Exception) {
+                mensagem = "Erro ao concluir pedido."
+            }
+        }
+    }
+
+    fun excluir(pedido: Pedido) {
+        viewModelScope.launch {
+            try {
+                pedidoRepository.excluir(pedido)
+
+                mensagem = "Pedido excluído com sucesso!"
+            } catch (e: Exception) {
+                mensagem = "Erro ao excluir pedido."
+            }
+        }
+    }
     fun limparMensagem() {
         mensagem = ""
     }
