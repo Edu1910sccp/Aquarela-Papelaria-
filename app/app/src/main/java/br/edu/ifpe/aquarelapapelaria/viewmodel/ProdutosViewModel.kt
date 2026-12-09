@@ -57,6 +57,34 @@ class ProdutosViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun cadastrar(nome: String, marca: String, quantidadeStr: String, obs: String) {
+        fun editar(produto: Produto) {
+            if (
+                produto.nome.isBlank() ||
+                produto.marca.isBlank() ||
+                produto.quantidade <= 0
+            ) {
+                mensagem = getApplication<Application>()
+                    .getString(R.string.produtos_campos_obrigatorios)
+                return
+            }
+
+            viewModelScope.launch {
+                try {
+                    repository.atualizar(
+                        produto.copy(
+                            nome = produto.nome.trim(),
+                            marca = produto.marca.trim(),
+                            observacoes = produto.observacoes?.trim()
+                        )
+                    )
+
+                    mensagem = "Produto atualizado com sucesso!"
+                } catch (e: Exception) {
+                    mensagem = "Erro ao atualizar produto."
+                }
+            }
+        }
+
         val qtd = quantidadeStr.toIntOrNull() ?: 0
 
         if (nome.isBlank() || marca.isBlank() || qtd <= 0) {
@@ -79,7 +107,55 @@ class ProdutosViewModel(application: Application) : AndroidViewModel(application
             }
         }
     }
-    
+
+    fun editar(produto: Produto) {
+        fun excluir(produto: Produto) {
+            viewModelScope.launch {
+                try {
+                    repository.excluir(produto)
+                    mensagem = "Produto excluído com sucesso!"
+                } catch (e: Exception) {
+                    mensagem = "Erro ao excluir produto."
+                }
+            }
+        }
+        viewModelScope.launch {
+            try {
+                if (
+                    produto.nome.isBlank() ||
+                    produto.marca.isBlank() ||
+                    produto.quantidade <= 0
+                ) {
+                    mensagem = "Preencha os campos corretamente."
+                    return@launch
+                }
+
+                repository.atualizar(
+                    produto.copy(
+                        nome = produto.nome.trim(),
+                        marca = produto.marca.trim(),
+                        observacoes = produto.observacoes?.trim()
+                    )
+                )
+
+                mensagem = "Produto atualizado com sucesso!"
+            } catch (e: Exception) {
+                mensagem = "Erro ao atualizar produto."
+            }
+        }
+    }
+
+    fun excluir(produto: Produto) {
+        viewModelScope.launch {
+            try {
+                repository.excluir(produto)
+                mensagem = "Produto excluído com sucesso!"
+            } catch (e: Exception) {
+                mensagem = "Erro ao excluir produto."
+            }
+        }
+    }
+
     fun limparMensagem() {
         mensagem = ""
     }
